@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Shahin;Mohamed;;;
+FN:Mohamed Shahin
+TITLE:Senior Full-Stack Engineer
+EMAIL;TYPE=INTERNET:mohammed.shahin@live.com
+URL:https://sha-hin.github.io
+URL;TYPE=WhatsApp:https://wa.me/muhamad.shahin
+X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/sr-mohamed-shahin
+END:VCARD
