@@ -971,6 +971,7 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
   document.querySelectorAll(".k-mod").forEach(function(k){ k.textContent = mac ? "\u2318" : "Ctrl"; });
   var noCt=function(){ return root.classList.contains("no-ct"); };
   function go(sel){ return function(it){ track("Command menu go to", {section: it.t}); var el=document.querySelector(sel); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }; }
+  function course(path){ return function(it){ track("Open course", {course: it.t, from: "command menu"}); window.open("/"+path+"/","_blank","noopener"); }; }
   var items=[
     {g:"Go to",t:"How I work",i:"→",run:go("#how-h")},
     {g:"Go to",t:"Selected work",i:"→",run:go("#work-h")},
@@ -979,6 +980,9 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     {g:"Go to",t:"Experience",i:"→",run:go("#exp-h")},
     {g:"Go to",t:"Stack",i:"→",run:go("#stack-h")},
     {g:"Go to",t:"Contact",i:"→",run:go("#contact-h"),ct:1},
+    {g:"Courses I wrote",t:"Pattern Playbook",s:"Advanced Laravel · 54 incidents",kw:"course teach laravel php design patterns production",i:"↗",run:course("pattern-playbook")},
+    {g:"Courses I wrote",t:"Go Playbook",s:"Go for Laravel developers",kw:"course teach golang go laravel",i:"↗",run:course("go-playbook")},
+    {g:"Courses I wrote",t:"Rust Playbook",s:"Rust for Laravel developers",kw:"course teach rust laravel",i:"↗",run:course("rust-playbook")},
     {g:"Actions",t:"Email",s:"mohamed@sha-hin.dev",kw:"copy send mail contact address",i:"@",ct:1,keep:1,
      acts:[{l:"Copy",k:["\u21b5"],run:function(it,row){ var done=function(){ row.querySelector(".cs").textContent="Copied \u2713"; row.classList.add("flash"); setTimeout(close,800); }; try{ navigator.clipboard.writeText("mohamed@sha-hin.dev").then(done,done); }catch(e){ done(); } track("Copy email", {from:"command menu"}); }},
            {l:"Send",k:(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?["\u2318","\u21b5"]:["Ctrl","\u21b5"]),run:function(){ track("Send email", {from:"command menu"}); close(); setTimeout(function(){ location.href="mailto:mohamed@sha-hin.dev"; },20); }}],
