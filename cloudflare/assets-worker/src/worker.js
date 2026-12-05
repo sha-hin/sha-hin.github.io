@@ -9,7 +9,7 @@
 
 const SCRIPT = 'https://cloud.umami.is/script.js';
 const SEND = 'https://gateway.umami.is/api/send';
-const ORIGINS = new Set(['https://sha-hin.github.io']);
+const ORIGINS = new Set(['https://sha-hin.dev', 'https://sha-hin.github.io']);
 const SCRIPT_TTL = 3600; // seconds the tracker is cached at the edge and in browsers
 
 export default {
