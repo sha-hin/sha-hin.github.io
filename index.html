@@ -467,22 +467,6 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .rv-sub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:10px}
 .rv-links{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:13px}
 .rv-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:-16px 0 0}
-.rvg{overflow:visible!important}
-.rvc{position:relative;justify-content:flex-start!important}
-.rvc blockquote{margin-bottom:auto}
-.rv-orig{margin-top:-6px}
-.rvc.lead{border-radius:13px 13px 0 0}
-.rvg > :nth-last-child(2){border-radius:0 0 0 13px}
-.rvg > :last-child{border-radius:0 0 13px 0}
-.rv-orig{position:relative;display:inline-block;align-self:flex-start}
-.rv-orig > button{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:var(--mono);font-size:11.5px;color:var(--accent);background:transparent;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;padding:3px 10px}
-.rv-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:30;width:min(640px,calc(100vw - 32px));padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
-.rv-orig.up .rv-pop{top:auto;bottom:calc(100% + 10px)}
-.rv-orig.open .rv-pop{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.rv-orig.open > button{background:var(--accent-soft)}
-.rv-pop img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
-.rv-pop small{display:block;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--muted)}
-@media (max-width:640px){ .rvg > :nth-last-child(2){border-radius:0} .rvg > :last-child{border-radius:0 0 13px 13px} }
 #reviews{display:none}
 .no-ct #reviews{display:flex}
 .no-ct .rv-links{display:none!important}
@@ -745,32 +729,26 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
       <figure class="rvc lead">
         <blockquote><p>Absolutely stunning freelancer. Shahin is a magician within programming and he has completed work for me for other a year. He does quick and good work, but is also very honest - he delivers well documented code and takes his time to do code-review with me. He is a great programmer and great man. I'm lucky to work with him!</p></blockquote>
         <figcaption><span class="rv-av" aria-hidden="true">R</span><span class="rv-nm">Rasmus H.</span><span class="rv-mt">Vejle, Denmark</span><span class="rv-chip">1+ year client</span><span class="rv-pf">Freelancer</span></figcaption>
-        <span class="rv-orig"><button type="button" aria-expanded="false" aria-controls="pop-rasmus" data-who="rasmus">View original on Freelancer</button><span class="rv-pop" role="dialog" aria-label="Original review" id="pop-rasmus"><img src="reviews/rasmus.jpg" alt="Screenshot of the original Freelancer review by Rasmus H." loading="lazy"><small>The review as Freelancer shows it. Reviewer photo blurred.</small></span></span>
       </figure>
       <figure class="rvc">
         <blockquote><p>I needed immediate help setting up Facebook Comments on my blog. Shahin responded immediately and delivered the work very quickly, efficiently and with excellent, easy communication (giving me clear explanations to all my questions)! It was a pleasure to work with him. I will definitely use him again. Many thanks, Shahin, will look forward to more!</p></blockquote>
         <figcaption><span class="rv-av" aria-hidden="true">A</span><span class="rv-nm">annem1_</span><span class="rv-mt">United States</span><span class="rv-pf">Fiverr</span></figcaption>
-        <span class="rv-orig"><button type="button" aria-expanded="false" aria-controls="pop-annem" data-who="annem">View original on Fiverr</button><span class="rv-pop" role="dialog" aria-label="Original review" id="pop-annem"><img src="reviews/annem.jpg" alt="Screenshot of the original Fiverr review by annem1_" loading="lazy"><small>The review as Fiverr shows it. Reviewer photo blurred.</small></span></span>
       </figure>
       <figure class="rvc">
         <blockquote><p>Shahin was incredibly responsive to my requests and revisions, and was flexible and patient with my timeline. He delivered a beautiful and timely final product and has been open to questions even after the end of the project. Highly recommend!</p></blockquote>
         <figcaption><span class="rv-av" aria-hidden="true">N</span><span class="rv-nm">nuhealth</span><span class="rv-mt">United States</span><span class="rv-pf">Fiverr</span></figcaption>
-        <span class="rv-orig"><button type="button" aria-expanded="false" aria-controls="pop-nuhealth" data-who="nuhealth">View original on Fiverr</button><span class="rv-pop" role="dialog" aria-label="Original review" id="pop-nuhealth"><img src="reviews/nuhealth.jpg" alt="Screenshot of the original Fiverr review by nuhealth" loading="lazy"><small>The review as Fiverr shows it. Reviewer photo blurred.</small></span></span>
       </figure>
       <figure class="rvc">
         <blockquote><p>Very rare that I find a professional that relentlessly put forth effort to accomplish the job assigned despite the difficulty. I'm very happy and will continue using this service.</p></blockquote>
         <figcaption><span class="rv-av" aria-hidden="true">J</span><span class="rv-nm">jlwebexpert</span><span class="rv-mt">United States</span><span class="rv-pf">Fiverr</span></figcaption>
-        <span class="rv-orig"><button type="button" aria-expanded="false" aria-controls="pop-jlweb" data-who="jlweb">View original on Fiverr</button><span class="rv-pop" role="dialog" aria-label="Original review" id="pop-jlweb"><img src="reviews/jlweb.jpg" alt="Screenshot of the original Fiverr review by jlwebexpert" loading="lazy"><small>The review as Fiverr shows it. Reviewer photo blurred.</small></span></span>
       </figure>
       <figure class="rvc">
         <blockquote><p>This was an emergency task that needed to be done very urgently and Shahin offered quick help as always. Thanks!</p></blockquote>
         <figcaption><span class="rv-av" aria-hidden="true">A</span><span class="rv-nm">ali_farooq_</span><span class="rv-mt">Pakistan</span><span class="rv-chip">repeat client</span><span class="rv-pf">Fiverr</span></figcaption>
-        <span class="rv-orig"><button type="button" aria-expanded="false" aria-controls="pop-ali" data-who="ali">View original on Fiverr</button><span class="rv-pop" role="dialog" aria-label="Original review" id="pop-ali"><img src="reviews/ali.jpg" alt="Screenshot of the original Fiverr review by ali_farooq_" loading="lazy"><small>The review as Fiverr shows it. Reviewer photo blurred.</small></span></span>
       </figure>
       <figure class="rvc">
-        <blockquote><p class="short">I wont hire anyone else. This guy is efficient and knows his stuff. I'm impressed! Thank you.</p></blockquote>
+        <blockquote><p class="short">I wont hire anyone else. This guy is efficient and knows his stuff. I'm impressed!</p></blockquote>
         <figcaption><span class="rv-av" aria-hidden="true">D</span><span class="rv-nm">Darran T.</span><span class="rv-mt">United Kingdom</span><span class="rv-pf">Freelancer</span></figcaption>
-        <span class="rv-orig"><button type="button" aria-expanded="false" aria-controls="pop-darran" data-who="darran">View original on Freelancer</button><span class="rv-pop" role="dialog" aria-label="Original review" id="pop-darran"><img src="reviews/darran.jpg" alt="Screenshot of the original Freelancer review by Darran T." loading="lazy"><small>The review as Freelancer shows it. Reviewer photo blurred.</small></span></span>
       </figure>
       <div class="rvc score">
         <div><div class="rv-big">5.0<span aria-hidden="true">★★★★★</span></div><div class="rv-sub">35 reviews · 5.0 average on both platforms</div></div>
@@ -1115,37 +1093,6 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     if(e.key==="/" && !typing && wrap.hidden){ e.preventDefault(); open("slash"); }
   });
   if(hint) hint.addEventListener("click",function(){ open("button"); });
-})();
-</script>
-<script>
-(function(){
-  var all=document.querySelectorAll(".rv-orig");
-  function place(w){
-    var pop=w.querySelector(".rv-pop"), r=w.getBoundingClientRect();
-    w.classList.remove("up");
-    var h=pop.offsetHeight, pw=pop.offsetWidth;
-    var below=window.innerHeight-r.bottom;
-    if(below < h+20 && r.top > below) w.classList.add("up");
-    var vw=document.documentElement.clientWidth;
-    pop.style.left=Math.max(16-r.left, Math.min(0, vw-16-r.left-pw))+"px";
-  }
-  function closeAll(except){
-    all.forEach(function(w){ if(w!==except){ w.classList.remove("open"); w.querySelector("button").setAttribute("aria-expanded","false"); } });
-  }
-  all.forEach(function(w){
-    var btn=w.querySelector("button");
-    btn.addEventListener("click",function(e){
-      e.stopPropagation();
-      var open=!w.classList.contains("open");
-      closeAll(w);
-      if(open){ place(w); w.classList.add("open"); track("View original review",{reviewer:btn.dataset.who}); }
-      else w.classList.remove("open");
-      btn.setAttribute("aria-expanded",open?"true":"false");
-    });
-    w.querySelector(".rv-pop").addEventListener("click",function(e){ e.stopPropagation(); });
-  });
-  document.addEventListener("click",function(){ closeAll(null); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeAll(null); });
 })();
 </script>
 </body>
