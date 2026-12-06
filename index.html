@@ -444,27 +444,31 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .cmdk-item[aria-selected="true"] .ci{background:var(--accent);color:var(--bg)}
 .cmdk-empty{padding:18px 12px;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:no-preference){ .cmdk:not([hidden]) .cmdk-panel{animation:cmdkin .16s ease-out} @keyframes cmdkin{from{opacity:0;transform:translateY(-6px) scale(.985)}} }
-/* ===== Client reviews: quoted word for word from Freelancer and Fiverr ===== */
-.reviews .rv-score{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-.reviews .rv-score b{color:var(--fg);font-weight:600}
-.reviews .rv-score svg{width:14px;height:14px;fill:#E3B341}
-.rv-lead,.rv{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.rv-lead{padding:26px 28px}
-.rv-lead blockquote{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(18px,2.4vw,21px);line-height:1.5;letter-spacing:-.005em;color:var(--fg)}
-.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rv{padding:18px 20px}
-.rv-wide{grid-column:1 / -1}
-.rv blockquote{margin:0;font-size:15px;line-height:1.6;color:var(--fg)}
-.rv-lead figcaption,.rv figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.rv-who{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-.rv-who b{font-family:var(--body);font-weight:600;font-size:14px;color:var(--fg)}
-.rv-tag{color:var(--ok)}
-.rv-src{color:var(--muted)}
-.rv-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.rv-links{display:inline-flex;flex-wrap:wrap;gap:6px 18px}
-.rv-links a{font-size:13px}
+/* ===== Client reviews: hairline grid, every review word for word ===== */
+.rvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rvc{margin:0;background:var(--bg);padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.rvc.lead,.rvc.score{background:var(--surface)}
+.rvc.lead{grid-column:1 / -1;padding:30px 32px}
+.rvc blockquote{margin:0}
+.rvc blockquote::before{content:"\201C";display:block;height:14px;font-family:var(--display);font-size:34px;line-height:.6;color:var(--accent)}
+.rvc blockquote p{margin:0;font-size:15px;line-height:1.65;color:var(--fg)}
+.rvc.lead blockquote p{font-family:var(--display);font-weight:500;font-size:clamp(18px,2.4vw,21px);line-height:1.5;letter-spacing:-.005em}
+.rvc blockquote p.short{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.45}
+.rvc figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.rv-av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.rv-nm{font-weight:600;font-size:14px;color:var(--fg)}
+.rvc.lead .rv-nm{font-size:15px}
+.rv-mt{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.rv-pf,.rv-chip{font-family:var(--mono);font-size:11px;border-radius:999px;padding:2px 9px}
+.rv-pf{margin-left:auto;color:var(--muted);border:1px solid var(--line)}
+.rv-chip{color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
+.rv-big{font-family:var(--display);font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--fg)}
+.rv-big span{font-size:22px;color:#E3B341;margin-left:8px;vertical-align:12px;letter-spacing:0}
+.rv-sub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:10px}
+.rv-links{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:13px}
+.rv-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:-16px 0 0}
 .no-ct .rv-links{display:none!important}
-@media (max-width:640px){ .rv-grid{grid-template-columns:minmax(0,1fr)} .rv-lead{padding:22px 20px} }
+@media (max-width:640px){ .rvg{grid-template-columns:minmax(0,1fr)} .rvc,.rvc.lead{padding:22px 20px} .rv-big{font-size:46px} }
 </style>
 
 </head>
@@ -718,40 +722,38 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
   </section>
 
   <section id="reviews" class="reviews" aria-labelledby="reviews-h">
-    <div class="head"><h2 id="reviews-h">What clients said</h2><span class="rv-score"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><b>5.0</b> · 35 reviews on Freelancer and Fiverr</span></div>
-
-    <figure class="rv-lead">
-      <blockquote>&ldquo;Shahin is a magician within programming and he has completed work for me for other a year. He does quick and good work, but is also very honest - he delivers well documented code and takes his time to do code-review with me. &hellip; Mohammed doesn't jump over the details, but perfect them instead so nothing breaks later on.&rdquo;</blockquote>
-      <figcaption><span class="rv-who"><b>Rasmus H.</b><span>Vejle, Denmark</span><span class="rv-tag">1+ year client</span></span><span>php · wordpress · js · <span class="rv-src">Freelancer</span></span></figcaption>
-    </figure>
-
-    <div class="rv-grid">
-      <figure class="rv">
-        <blockquote>&ldquo;I wont hire anyone else. This guy is efficient and knows his stuff. I'm impressed!&rdquo;</blockquote>
-        <figcaption><span class="rv-who"><b>Darran T.</b><span>United Kingdom</span></span><span class="rv-src">Freelancer</span></figcaption>
+    <div class="head"><h2 id="reviews-h">What clients said</h2><span class="eyebrow">in their own words</span></div>
+    <div class="rvg">
+      <figure class="rvc lead">
+        <blockquote><p>Absolutely stunning freelancer. Shahin is a magician within programming and he has completed work for me for other a year. He does quick and good work, but is also very honest - he delivers well documented code and takes his time to do code-review with me. He is a great programmer and great man. I'm lucky to work with him!</p></blockquote>
+        <figcaption><span class="rv-av" aria-hidden="true">R</span><span class="rv-nm">Rasmus H.</span><span class="rv-mt">Vejle, Denmark</span><span class="rv-chip">1+ year client</span><span class="rv-pf">Freelancer</span></figcaption>
       </figure>
-      <figure class="rv">
-        <blockquote>&ldquo;Shahin responded immediately and delivered the work very quickly, efficiently and with excellent, easy communication (giving me clear explanations to all my questions)!&rdquo;</blockquote>
-        <figcaption><span class="rv-who"><b>annem1_</b><span>United States</span></span><span class="rv-src">Fiverr</span></figcaption>
+      <figure class="rvc">
+        <blockquote><p>I needed immediate help setting up Facebook Comments on my blog. Shahin responded immediately and delivered the work very quickly, efficiently and with excellent, easy communication (giving me clear explanations to all my questions)! It was a pleasure to work with him. I will definitely use him again. Many thanks, Shahin, will look forward to more!</p></blockquote>
+        <figcaption><span class="rv-av" aria-hidden="true">A</span><span class="rv-nm">annem1_</span><span class="rv-mt">United States</span><span class="rv-pf">Fiverr</span></figcaption>
       </figure>
-      <figure class="rv">
-        <blockquote>&ldquo;He delivered a beautiful and timely final product and has been open to questions even after the end of the project. Highly recommend!&rdquo;</blockquote>
-        <figcaption><span class="rv-who"><b>nuhealth</b><span>United States</span></span><span class="rv-src">Fiverr</span></figcaption>
+      <figure class="rvc">
+        <blockquote><p>Shahin was incredibly responsive to my requests and revisions, and was flexible and patient with my timeline. He delivered a beautiful and timely final product and has been open to questions even after the end of the project. Highly recommend!</p></blockquote>
+        <figcaption><span class="rv-av" aria-hidden="true">N</span><span class="rv-nm">nuhealth</span><span class="rv-mt">United States</span><span class="rv-pf">Fiverr</span></figcaption>
       </figure>
-      <figure class="rv">
-        <blockquote>&ldquo;This was an emergency task that needed to be done very urgently and Shahin offered quick help as always. Thanks!&rdquo;</blockquote>
-        <figcaption><span class="rv-who"><b>ali_farooq_</b><span>Pakistan</span><span class="rv-tag">repeat client</span></span><span class="rv-src">Fiverr</span></figcaption>
+      <figure class="rvc">
+        <blockquote><p>Very rare that I find a professional that relentlessly put forth effort to accomplish the job assigned despite the difficulty. I'm very happy and will continue using this service.</p></blockquote>
+        <figcaption><span class="rv-av" aria-hidden="true">J</span><span class="rv-nm">jlwebexpert</span><span class="rv-mt">United States</span><span class="rv-pf">Fiverr</span></figcaption>
       </figure>
-      <figure class="rv rv-wide">
-        <blockquote>&ldquo;Very rare that I find a professional that relentlessly put forth effort to accomplish the job assigned despite the difficulty. I'm very happy and will continue using this service.&rdquo;</blockquote>
-        <figcaption><span class="rv-who"><b>jlwebexpert</b><span>United States</span></span><span class="rv-src">Fiverr</span></figcaption>
+      <figure class="rvc">
+        <blockquote><p>This was an emergency task that needed to be done very urgently and Shahin offered quick help as always. Thanks!</p></blockquote>
+        <figcaption><span class="rv-av" aria-hidden="true">A</span><span class="rv-nm">ali_farooq_</span><span class="rv-mt">Pakistan</span><span class="rv-chip">repeat client</span><span class="rv-pf">Fiverr</span></figcaption>
       </figure>
+      <figure class="rvc">
+        <blockquote><p class="short">I wont hire anyone else. This guy is efficient and knows his stuff. I'm impressed!</p></blockquote>
+        <figcaption><span class="rv-av" aria-hidden="true">D</span><span class="rv-nm">Darran T.</span><span class="rv-mt">United Kingdom</span><span class="rv-pf">Freelancer</span></figcaption>
+      </figure>
+      <div class="rvc score">
+        <div><div class="rv-big">5.0<span aria-hidden="true">★★★★★</span></div><div class="rv-sub">35 reviews · 5.0 average on both platforms</div></div>
+        <div class="rv-links"><a href="https://www.freelancer.com/u/zshahinz" target="_blank" rel="noopener" data-umami-event="Open reviews" data-umami-event-platform="Freelancer">All 10 on Freelancer ↗</a><a href="https://www.fiverr.com/mr_shahin" target="_blank" rel="noopener" data-umami-event="Open reviews" data-umami-event-platform="Fiverr">All 25 on Fiverr ↗</a></div>
+      </div>
     </div>
-
-    <div class="rv-foot">
-      <span>Quoted word for word. &ldquo;&hellip;&rdquo; marks a cut.</span>
-      <span class="rv-links"><a href="https://www.freelancer.com/u/zshahinz" target="_blank" rel="noopener" data-umami-event="Open reviews" data-umami-event-platform="Freelancer">All 10 on Freelancer ↗</a><a href="https://www.fiverr.com/mr_shahin" target="_blank" rel="noopener" data-umami-event="Open reviews" data-umami-event-platform="Fiverr">All 25 on Fiverr ↗</a></span>
-    </div>
+    <p class="rv-note">Every review quoted word for word, typos included.</p>
   </section>
 
   <section aria-labelledby="exp-h">
