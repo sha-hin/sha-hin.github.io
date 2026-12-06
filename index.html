@@ -484,6 +484,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .mt-form{margin-top:18px}
 .mt-form textarea{display:block;width:100%;min-height:58px;max-height:260px;resize:vertical;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);outline:none;transition:border-color .15s,min-height .25s}
 .mt-form textarea:focus{border-color:var(--accent);min-height:120px}
+.mt-form textarea.has-text{min-height:120px}
 .mt-form textarea::placeholder{color:color-mix(in srgb,var(--muted) 80%,transparent)}
 .mt-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .mt-note{font:12px var(--mono);color:var(--muted)}
@@ -1341,7 +1342,7 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     ["Elasticsearch",/elastic ?search/i],["MongoDB",/mongo/i],["Azure",/\bazure\b/i],["Google Cloud",/\bGCP\b|google cloud/i],["Serverless / Lambda",/serverless|\blambda\b/i],["Microservices",/micro-?services/i],
     ["Swift / iOS native",/\bswift\b/i],["Kotlin",/kotlin/i],["Cypress / Playwright",/cypress|playwright/i],["Jest",/\bjest\b/i]];
   var SAMPLE="Senior Laravel Developer (Remote)\n\nWhat you'll do\n- Build and maintain our multi-tenant SaaS platform in Laravel and Vue.js\n- Design REST APIs and third-party integrations (Stripe, HubSpot)\n- Move heavy work to queues and keep the app fast as we scale\n- Write automated tests with PHPUnit or Pest and ship through CI/CD\n\nWhat we're looking for\n- 5+ years of PHP, strong MySQL skills\n- Experience with Livewire or Inertia, Tailwind CSS\n- Comfortable with Docker and AWS\n- Nice to have: Kubernetes, experience with LLMs";
-  function lines(t){ return t.split(/\n+|(?<=[.;])\s+|•|·(?=\s)/).map(function(x){ return x.replace(/^(?:[\s\-\*–—•]+|\d+[.)]\s+)+/,"").trim(); }).filter(function(x){ return x.length>1; }); }
+  function lines(t){ return t.replace(/([.;])\s+/g,"$1\n").split(/\n+|•|·(?=\s)/).map(function(x){ return x.replace(/^(?:[\s\-\*–—•]+|\d+[.)]\s+)+/,"").trim(); }).filter(function(x){ return x.length>1; }); }
   function quote(line,re){ var m=line.match(re); if(!m) return line.slice(0,90); var i=Math.max(0,m.index-30), e=Math.min(line.length,m.index+m[0].length+50); if(i>0){ var sp=line.indexOf(" ",i); if(sp>0&&sp<m.index) i=sp+1; } return (i>0?"…":"")+line.slice(i,e).trim()+(e<line.length?"…":""); }
   function check(text){
     var L=lines(text), groups={}, order=[], miss=[];
@@ -1398,11 +1399,15 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
   if(opener) opener.addEventListener("click",function(){ openPanel("hero button"); });
   sec.querySelector(".mt-close").addEventListener("click",function(){ sec.classList.remove("open"); if(opener){ opener.setAttribute("aria-expanded","false"); } window.scrollTo({top:0,behavior:"smooth"}); });
   if(location.hash==="#match") openPanel("link");
-  form.addEventListener("submit",function(e){ e.preventDefault(); var t=ta.value.trim(); if(t.length<3){ ta.focus(); return; } render(check(t)); });
-  ta.addEventListener("keydown",function(e){ if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); form.requestSubmit(); } });
-  ta.addEventListener("paste",function(){ setTimeout(function(){ if(ta.value.trim().length>40) form.requestSubmit(); },30); });
-  sec.querySelector(".mt-sample").addEventListener("click",function(){ ta.value=SAMPLE; track("Job post match sample"); render(check(SAMPLE)); });
-  sec.querySelector(".mt-again").addEventListener("click",function(){ ta.value=""; res.hidden=true; ta.focus(); });
+  var goBtn=sec.querySelector(".mt-go"), lastRun="";
+  function runCheck(force){ var t=ta.value.trim(); if(t.length<3){ ta.focus(); return; } if(!force && t===lastRun && !res.hidden) return; lastRun=t; render(check(t)); goBtn.textContent="Check again"; }
+  function syncSize(){ ta.classList.toggle("has-text",ta.value.trim().length>0); }
+  form.addEventListener("submit",function(e){ e.preventDefault(); runCheck(true); });
+  ta.addEventListener("input",function(){ syncSize(); if(ta.value.trim()!==lastRun) goBtn.textContent="Check the match"; });
+  ta.addEventListener("keydown",function(e){ if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); runCheck(true); } });
+  var pasteT=null; ta.addEventListener("paste",function(){ clearTimeout(pasteT); pasteT=setTimeout(function(){ syncSize(); if(ta.value.trim().length>40) runCheck(false); },60); });
+  sec.querySelector(".mt-sample").addEventListener("click",function(){ ta.value=SAMPLE; syncSize(); track("Job post match sample"); runCheck(true); });
+  sec.querySelector(".mt-again").addEventListener("click",function(){ ta.value=""; lastRun=""; syncSize(); res.hidden=true; goBtn.textContent="Check the match"; ta.focus(); });
 })();
 </script>
 <div class="rvx-lb" role="dialog" aria-modal="true" aria-label="Original review" hidden>
