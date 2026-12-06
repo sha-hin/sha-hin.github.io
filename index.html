@@ -451,7 +451,9 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .no-ct .status .for-free{display:inline!important}
 .no-ct .cta .for-free{display:inline-block!important}
 .no-ct .btn.see-work{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.cv-btn{display:inline-flex;align-items:center;gap:8px}
+.cv-btn,.ico-btn{display:inline-flex;align-items:center;gap:8px}
+.ico-btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.no-ct .cta .for-free.ico-btn{display:inline-flex!important}
 .cv-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* ===== Job post match ===== */
 .mt-open{display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
@@ -522,6 +524,8 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .mt-ask{font:600 13px var(--body);font-style:normal;color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:999px;padding:5px 12px;cursor:pointer}
 .mt-ask:hover{background:var(--accent-soft)}
 .no-ct .mt-ask{display:none}
+.mt-askme{display:none;font-style:normal;font-weight:600;color:var(--accent)}
+.no-ct .mt-askme{display:inline}
 @keyframes mtin{from{opacity:0;transform:translateY(4px)}}
 @media (max-width:640px){ .mt-card{padding:22px 18px} .mt-rows li{grid-template-columns:22px minmax(0,1fr)} .mt-proof{grid-column:2} }
 mark.hl{color:var(--fg);padding:0 2px;border-radius:2px;background:linear-gradient(transparent 20%,rgba(255,200,40,.75) 20%,rgba(255,200,40,.75) 88%,transparent 88%) no-repeat 0 0/0% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:hlpen 2.6s ease-in-out 2 forwards;transition:opacity 1s}
@@ -605,11 +609,11 @@ mark.hl{color:var(--fg);padding:0 2px;border-radius:2px;background:linear-gradie
       <li>Arabic · English</li>
     </ul>
     <div class="cta">
-      <a class="btn primary" href="#contact" data-umami-event="Get in touch">Get in touch</a>
-      <a class="btn see-work" href="#work" data-umami-event="See the work">See the work</a>
+      <a class="btn primary ico-btn" href="#contact" data-umami-event="Get in touch"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>Get in touch</a>
+      <a class="btn see-work ico-btn" href="#work" data-umami-event="See the work"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>See the work</a>
       <a class="btn cv-btn for-job" href="https://go.sha-hin.dev/cv" target="_blank" rel="noopener" data-umami-event="Download CV"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 12.5h10"/></svg>Download CV</a>
       <button type="button" class="mt-trigger" aria-controls="match" aria-expanded="false"><span class="mtt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M11 3h2a2 2 0 0 1 0 4h-2a2 2 0 0 1 0-4z"/><path d="M9 14l2 2 4-4"/></svg></span><span class="mtt-t"><b>Can I do your job?</b><span>Paste your job post, get the proof</span></span></button>
-      <a class="btn for-free" href="#reviews" data-umami-event="Read client reviews">Client reviews</a>
+      <a class="btn for-free ico-btn" href="#reviews" data-umami-event="Read client reviews"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>Client reviews</a>
     </div>
   </header>
 
@@ -1369,7 +1373,7 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
       var pf=document.createElement("span"); pf.className="mt-proof";
       if(x.ok){ var pr=proofOf(x.g.proof); pf.textContent=pr[2]; li.tabIndex=0; li.setAttribute("role","link");
         var go=function(){ jump(pr,b.textContent); }; li.addEventListener("click",go); li.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }
-      else { var nt=document.createElement("span"); nt.textContent="Not on this site yet."; pf.appendChild(nt);
+      else { var nt=document.createElement("span"); nt.textContent="Not on this site yet."; pf.appendChild(nt); var nc=document.createElement("span"); nc.className="mt-askme"; nc.textContent="Just ask me about it."; pf.appendChild(nc);
         var ask=document.createElement("button"); ask.type="button"; ask.className="mt-ask"; ask.textContent="Ask me about it";
         ask.addEventListener("click",function(){ track("Job post match ask",{skill:x.g.label}); var c=document.getElementById("contact"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); });
         pf.appendChild(ask); }
