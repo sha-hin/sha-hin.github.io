@@ -463,9 +463,14 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .mt-o-go{flex:none;font:600 14px var(--body);color:var(--accent);white-space:nowrap}
 .match{display:none}
 .match.open{display:flex}
-.mt-trigger{display:inline-flex;align-items:center;gap:8px;border-style:dashed}
-.mt-trigger span{color:var(--accent);font-weight:700}
-.mt-trigger:hover{border-style:solid}
+.mt-trigger{display:inline-flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:12px;border:none;background:var(--fg);color:var(--bg);font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 28px -16px color-mix(in srgb,var(--accent) 80%,transparent);transition:transform .15s,box-shadow .15s}
+.mt-trigger:hover{transform:translateY(-1px);box-shadow:0 16px 34px -14px color-mix(in srgb,var(--accent) 90%,transparent)}
+.mt-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mtt-ic{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#2C47C7,#8FA3FF)}
+.mtt-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mtt-t{display:flex;flex-direction:column;line-height:1.2}
+.mtt-t b{font-weight:600;font-size:15px}
+.mtt-t span{font-size:12.5px;color:color-mix(in srgb,var(--bg) 68%,var(--fg))}
 .mt-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
 .match.open .mt-panel{grid-template-rows:1fr}
 .mt-panel-in{overflow:hidden;min-height:0}
@@ -605,7 +610,7 @@ mark.hl.fade-out{opacity:.001}
       <a class="btn primary" href="#contact" data-umami-event="Get in touch">Get in touch</a>
       <a class="btn see-work" href="#work" data-umami-event="See the work">See the work</a>
       <a class="btn cv-btn for-job" href="https://go.sha-hin.dev/cv" target="_blank" rel="noopener" data-umami-event="Download CV"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 12.5h10"/></svg>Download CV</a>
-      <button type="button" class="btn mt-trigger" aria-controls="match" aria-expanded="false"><span aria-hidden="true">✓</span>Can I do your job?</button>
+      <button type="button" class="mt-trigger" aria-controls="match" aria-expanded="false"><span class="mtt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M11 3h2a2 2 0 0 1 0 4h-2a2 2 0 0 1 0-4z"/><path d="M9 14l2 2 4-4"/></svg></span><span class="mtt-t"><b>Can I do your job?</b><span>Paste your job post, get the proof</span></span></button>
       <a class="btn for-free" href="#reviews" data-umami-event="Read client reviews">Client reviews</a>
     </div>
   </header>
