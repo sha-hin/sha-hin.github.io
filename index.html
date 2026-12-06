@@ -463,9 +463,11 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .mt-o-go{flex:none;font:600 14px var(--body);color:var(--accent);white-space:nowrap}
 .match{display:none}
 .match.open{display:flex}
-.mt-trigger{display:inline-flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:12px;border:none;background:var(--fg);color:var(--bg);font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 28px -16px color-mix(in srgb,var(--accent) 80%,transparent);transition:transform .15s,box-shadow .15s}
+.mt-trigger{display:inline-flex;align-items:center;gap:12px;padding:5px 16px 5px 5px;border-radius:12px;border:2px solid transparent;background:linear-gradient(var(--fg),var(--fg)) padding-box,linear-gradient(110deg,#2C47C7,#8FA3FF,#FFB020,#2C47C7,#8FA3FF) border-box;background-size:100% 100%,300% 100%;animation:mttsheen 4s linear infinite;color:var(--bg);font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 28px -16px color-mix(in srgb,var(--accent) 80%,transparent);transition:transform .15s,box-shadow .15s}
 .mt-trigger:hover{transform:translateY(-1px);box-shadow:0 16px 34px -14px color-mix(in srgb,var(--accent) 90%,transparent)}
 .mt-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes mttsheen{to{background-position:0 0,-300% 0}}
+@media (prefers-reduced-motion:reduce){ .mt-trigger{animation:none} }
 .mtt-ic{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#2C47C7,#8FA3FF)}
 .mtt-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mtt-t{display:flex;flex-direction:column;line-height:1.2}
