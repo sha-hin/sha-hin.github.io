@@ -444,6 +444,26 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .cmdk-item[aria-selected="true"] .ci{background:var(--accent);color:var(--bg)}
 .cmdk-empty{padding:18px 12px;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:no-preference){ .cmdk:not([hidden]) .cmdk-panel{animation:cmdkin .16s ease-out} @keyframes cmdkin{from{opacity:0;transform:translateY(-6px) scale(.985)}} }
+/* ===== Client reviews: quoted word for word from Freelancer and Fiverr ===== */
+.reviews .rv-score{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.reviews .rv-score b{color:var(--fg);font-weight:600}
+.reviews .rv-score svg{width:14px;height:14px;fill:#E3B341}
+.rv-lead,.rv{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.rv-lead{padding:26px 28px}
+.rv-lead blockquote{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(18px,2.4vw,21px);line-height:1.5;letter-spacing:-.005em;color:var(--fg)}
+.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rv{padding:18px 20px}
+.rv blockquote{margin:0;font-size:15px;line-height:1.6;color:var(--fg)}
+.rv-lead figcaption,.rv figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.rv-who{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.rv-who b{font-family:var(--body);font-weight:600;font-size:14px;color:var(--fg)}
+.rv-tag{color:var(--ok)}
+.rv-src{color:var(--muted)}
+.rv-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.rv-links{display:inline-flex;flex-wrap:wrap;gap:6px 18px}
+.rv-links a{font-size:13px}
+.no-ct .rv-links{display:none!important}
+@media (max-width:640px){ .rv-grid{grid-template-columns:minmax(0,1fr)} .rv-lead{padding:22px 20px} }
 </style>
 
 </head>
@@ -696,6 +716,39 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
     </div>
   </section>
 
+  <section id="reviews" class="reviews" aria-labelledby="reviews-h">
+    <div class="head"><h2 id="reviews-h">What clients said</h2><span class="rv-score"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><b>5.0</b> · 35 reviews on Freelancer and Fiverr</span></div>
+
+    <figure class="rv-lead">
+      <blockquote>&ldquo;Shahin is a magician within programming and he has completed work for me for other a year. He does quick and good work, but is also very honest - he delivers well documented code and takes his time to do code-review with me. &hellip; Mohammed doesn't jump over the details, but perfect them instead so nothing breaks later on.&rdquo;</blockquote>
+      <figcaption><span class="rv-who"><b>Rasmus H.</b><span>Vejle, Denmark</span><span class="rv-tag">1+ year client</span></span><span>php · wordpress · js · <span class="rv-src">Freelancer</span></span></figcaption>
+    </figure>
+
+    <div class="rv-grid">
+      <figure class="rv">
+        <blockquote>&ldquo;I wont hire anyone else. This guy is efficient and knows his stuff. I'm impressed!&rdquo;</blockquote>
+        <figcaption><span class="rv-who"><b>Darran T.</b><span>United Kingdom</span></span><span class="rv-src">Freelancer</span></figcaption>
+      </figure>
+      <figure class="rv">
+        <blockquote>&ldquo;Shahin responded immediately and delivered the work very quickly, efficiently and with excellent, easy communication (giving me clear explanations to all my questions)!&rdquo;</blockquote>
+        <figcaption><span class="rv-who"><b>annem1_</b><span>United States</span></span><span class="rv-src">Fiverr</span></figcaption>
+      </figure>
+      <figure class="rv">
+        <blockquote>&ldquo;He delivered a beautiful and timely final product and has been open to questions even after the end of the project. Highly recommend!&rdquo;</blockquote>
+        <figcaption><span class="rv-who"><b>nuhealth</b><span>United States</span></span><span class="rv-src">Fiverr</span></figcaption>
+      </figure>
+      <figure class="rv">
+        <blockquote>&ldquo;This was an emergency task that needed to be done very urgently and Shahin offered quick help as always. Thanks!&rdquo;</blockquote>
+        <figcaption><span class="rv-who"><b>ali_farooq_</b><span>Pakistan</span><span class="rv-tag">repeat client</span></span><span class="rv-src">Fiverr</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="rv-foot">
+      <span>Quoted word for word. &ldquo;&hellip;&rdquo; marks a cut.</span>
+      <span class="rv-links"><a href="https://www.freelancer.com/u/zshahinz" target="_blank" rel="noopener" data-umami-event="Open reviews" data-umami-event-platform="Freelancer">All 10 on Freelancer ↗</a><a href="https://www.fiverr.com/mr_shahin" target="_blank" rel="noopener" data-umami-event="Open reviews" data-umami-event-platform="Fiverr">All 25 on Fiverr ↗</a></span>
+    </div>
+  </section>
+
   <section aria-labelledby="exp-h">
     <div class="head"><h2 id="exp-h">Experience</h2><span class="eyebrow">git log</span></div>
     <div class="log">
@@ -938,8 +991,8 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
 <script>
 (function(){
   // Each section once per page view, when its heading scrolls into view: how far a visitor reads.
-  var names={"how-h":"How I work","work-h":"Selected work","engine-h":"LLM report engine","exp-h":"Experience","stack-h":"Stack","contact-h":"Contact","thanks-h":"Thank you"};
-  var heads=document.querySelectorAll("#how-h, #work-h, #engine-h, #exp-h, #stack-h, #contact-h, #thanks-h");
+  var names={"how-h":"How I work","work-h":"Selected work","engine-h":"LLM report engine","reviews-h":"Client reviews","exp-h":"Experience","stack-h":"Stack","contact-h":"Contact","thanks-h":"Thank you"};
+  var heads=document.querySelectorAll("#how-h, #work-h, #engine-h, #reviews-h, #exp-h, #stack-h, #contact-h, #thanks-h");
   if(!window.IntersectionObserver||!heads.length) return;
   var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){
     if(!en.isIntersecting) return; io.unobserve(en.target);
@@ -977,6 +1030,7 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     {g:"Go to",t:"Selected work",i:"→",run:go("#work-h")},
     {g:"Go to",t:"Opinoma",s:"project",i:"→",run:go("#opinoma")},
     {g:"Go to",t:"BullWall",s:"project",i:"→",run:go("#bullwall")},
+    {g:"Go to",t:"Client reviews",s:"35 reviews · 5.0",kw:"testimonials fiverr freelancer clients feedback",i:"→",run:go("#reviews-h")},
     {g:"Go to",t:"Experience",i:"→",run:go("#exp-h")},
     {g:"Go to",t:"Stack",i:"→",run:go("#stack-h")},
     {g:"Go to",t:"Contact",i:"→",run:go("#contact-h"),ct:1},
