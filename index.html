@@ -453,6 +453,78 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .no-ct .btn.see-work{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .cv-btn{display:inline-flex;align-items:center;gap:8px}
 .cv-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* ===== Job post match ===== */
+.mt-open{display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.mt-open:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 14px 34px -20px color-mix(in srgb,var(--accent) 70%,transparent)}
+.mt-o-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--bg);background:var(--accent)}
+.mt-o-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mt-o-t b{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.mt-o-t span{color:var(--muted);font-size:14.5px}
+.mt-o-go{flex:none;font:600 14px var(--body);color:var(--accent);white-space:nowrap}
+.match{display:none}
+.match.open{display:flex}
+.mt-trigger{display:inline-flex;align-items:center;gap:8px;border-style:dashed}
+.mt-trigger span{color:var(--accent);font-weight:700}
+.mt-trigger:hover{border-style:solid}
+.mt-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.match.open .mt-panel{grid-template-rows:1fr}
+.mt-panel-in{overflow:hidden;min-height:0}
+.match:not(.open) .mt-panel-in{visibility:hidden}
+.mt-tools{display:flex;align-items:center;gap:14px}
+.mt-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.mt-close:hover{color:var(--fg);border-color:var(--muted)}
+@media (max-width:640px){ .mt-open{padding:14px 16px;gap:12px} .mt-o-go{display:none} .mt-o-t b{font-size:17px} }
+.match{gap:0}
+.mt-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 30px;overflow:hidden}
+.mt-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 30%,#FFD54A))}
+.mt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.mt-head h2{font-size:clamp(24px,3.4vw,30px);font-weight:700;letter-spacing:-.01em}
+.mt-sub{margin:6px 0 0;color:var(--muted);max-width:52ch}
+.mt-sample{font:12.5px var(--mono);color:var(--accent);background:none;border:none;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.mt-form{margin-top:18px}
+.mt-form textarea{display:block;width:100%;min-height:58px;max-height:260px;resize:vertical;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);outline:none;transition:border-color .15s,min-height .25s}
+.mt-form textarea:focus{border-color:var(--accent);min-height:120px}
+.mt-form textarea::placeholder{color:color-mix(in srgb,var(--muted) 80%,transparent)}
+.mt-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.mt-note{font:12px var(--mono);color:var(--muted)}
+.mt-err{font:12.5px var(--mono);color:#C2410C;margin-top:10px}
+.mt-sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mt-score{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.mt-score em{font-style:normal;color:var(--accent)}
+.mt-bar{flex:1;min-width:80px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.mt-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.mt-again{font:12.5px var(--mono);color:var(--muted);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.mt-scroll{position:relative}
+.mt-rows{list-style:none;margin:0;padding:0 4px 0 0;max-height:min(372px,58vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.mt-rows::-webkit-scrollbar{width:8px}.mt-rows::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.mt-scroll::after{content:"";position:absolute;left:0;right:12px;bottom:0;height:56px;pointer-events:none;background:linear-gradient(transparent,var(--surface));opacity:1;transition:opacity .2s}
+.mt-scroll.end::after{opacity:0}
+.mt-more{display:block;margin:10px auto 0;font:12px var(--mono);color:var(--muted);background:none;border:none;cursor:pointer}
+.mt-more[hidden]{display:none}
+.mt-rows li{display:grid;grid-template-columns:22px minmax(0,1.1fr) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:13px 6px;border-bottom:1px solid var(--line);animation:mtin .3s ease-out backwards}
+.mt-rows li.ok{cursor:pointer;border-radius:8px}
+.mt-rows li.ok:hover,.mt-rows li.ok:focus-visible{background:var(--accent-soft);outline:none}
+.mt-ic{font-weight:700;color:var(--ok)}
+.mt-rows li.no .mt-ic{color:var(--muted)}
+.mt-req b{display:block;font-weight:600;font-size:15px}
+.mt-req q{display:block;font:12px/1.5 var(--mono);color:var(--muted);quotes:"\201C" "\201D";overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-proof{font-size:14px;color:var(--fg)}
+.mt-rows li.ok .mt-proof::after{content:" \2193";color:var(--accent)}
+.mt-rows li.no .mt-proof{color:var(--muted);font-style:italic;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mt-ask{font:600 13px var(--body);font-style:normal;color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:999px;padding:5px 12px;cursor:pointer}
+.mt-ask:hover{background:var(--accent-soft)}
+.no-ct .mt-ask{display:none}
+@keyframes mtin{from{opacity:0;transform:translateY(4px)}}
+@media (max-width:640px){ .mt-card{padding:22px 18px} .mt-rows li{grid-template-columns:22px minmax(0,1fr)} .mt-proof{grid-column:2} }
+mark.hl{color:inherit;background:linear-gradient(transparent 12%,rgba(255,213,74,.55) 12%,rgba(255,213,74,.55) 92%,transparent 92%) no-repeat 0 0/0% 100%;border-radius:2px;animation:hlpen .65s .25s cubic-bezier(.4,0,.2,1) forwards;transition:opacity 1s}
+:root[data-theme="dark"] mark.hl{background-image:linear-gradient(transparent 12%,rgba(255,213,74,.32) 12%,rgba(255,213,74,.32) 92%,transparent 92%)}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) mark.hl{background-image:linear-gradient(transparent 12%,rgba(255,213,74,.32) 12%,rgba(255,213,74,.32) 92%,transparent 92%)} }
+.mt-back{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,12px);opacity:0;pointer-events:none;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 14px var(--body);box-shadow:0 14px 34px -12px rgba(0,0,0,.35);cursor:pointer;transition:opacity .2s,transform .2s}
+.mt-back.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.mt-back span{color:var(--accent)}
+mark.hl.fade-out{opacity:.001}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes hlpen{to{background-size:100% 100%}}
 /* ===== Courses I wrote ===== */
 .crs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .crs{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
@@ -532,6 +604,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
       <a class="btn primary" href="#contact" data-umami-event="Get in touch">Get in touch</a>
       <a class="btn see-work" href="#work" data-umami-event="See the work">See the work</a>
       <a class="btn cv-btn for-job" href="https://go.sha-hin.dev/cv" target="_blank" rel="noopener" data-umami-event="Download CV"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 12.5h10"/></svg>Download CV</a>
+      <button type="button" class="btn mt-trigger" aria-controls="match" aria-expanded="false"><span aria-hidden="true">✓</span>Can I do your job?</button>
       <a class="btn for-free" href="#reviews" data-umami-event="Read client reviews">Client reviews</a>
     </div>
   </header>
@@ -628,7 +701,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
     </article>
 
     <div class="grid">
-      <article class="proj">
+      <article class="proj" id="wormald">
         <figure class="shot" style="aspect-ratio:8/5"><picture><source srcset="img/wormald.webp" type="image/webp"><img src="img/wormald.jpg" width="800" height="500" alt="Wormald homepage" loading="lazy" decoding="async"></picture></figure>
         <div class="body">
           <span class="kind">WordPress · WooCommerce</span>
@@ -637,7 +710,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
           <div class="foot"><ul class="tags"><li>WordPress</li><li>PHP</li><li>WooCommerce</li><li>Divi</li><li>Custom payment gateway</li><li>CyberSource</li><li>Hooks &amp; shortcodes</li></ul><a href="https://wormald.com.au" target="_blank" data-umami-event="Visit project" data-umami-event-project="Wormald" rel="noopener">wormald.com.au ↗</a></div>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" id="genesis-it">
         <figure class="shot" style="aspect-ratio:8/5"><picture><source srcset="img/genesis-it.webp" type="image/webp"><img src="img/genesis-it.jpg" width="800" height="500" alt="Genesis IT homepage" loading="lazy" decoding="async"></picture></figure>
         <div class="body">
           <span class="kind">Custom WordPress plugin</span>
@@ -646,7 +719,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
           <div class="foot"><ul class="tags"><li>WordPress</li><li>PHP</li><li>Custom plugin</li><li>SOAP</li><li>XML parsing</li><li>Cron jobs</li></ul><a href="https://genesisit.com.au" target="_blank" data-umami-event="Visit project" data-umami-event-project="Genesis IT" rel="noopener">genesisit.com.au ↗</a></div>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" id="data-street-partners">
         <figure class="shot"><picture><source srcset="img/data-street-partners.webp" type="image/webp"><img src="img/data-street-partners.jpg" width="518" height="332" alt="Data Street Partners dashboards and views admin" loading="lazy" decoding="async"></picture></figure>
         <div class="body">
           <span class="kind">WordPress · Python/Flask</span>
@@ -655,7 +728,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
           <div class="foot"><ul class="tags"><li>WordPress</li><li>Custom theme</li><li>Python</li><li>Flask</li><li>Tableau JS API</li><li>PostgreSQL</li></ul></div>
         </div>
       </article>
-      <article class="proj">
+      <article class="proj" id="saydality" id="ifmsa-egypt">
         <figure class="shot"><picture><source srcset="img/ifmsa-egypt.webp" type="image/webp"><img src="img/ifmsa-egypt.jpg" width="518" height="332" alt="IFMSA Egypt admin plugin user table" loading="lazy" decoding="async"></picture></figure>
         <div class="body">
           <span class="kind">WordPress admin plugin</span>
@@ -797,7 +870,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
     <p class="rv-note">Every review quoted word for word, typos included.</p>
   </section>
 
-  <section aria-labelledby="exp-h">
+  <section id="experience" aria-labelledby="exp-h">
     <div class="head"><h2 id="exp-h">Experience</h2><span class="eyebrow">git log</span></div>
     <div class="log">
       <article class="commit">
@@ -894,7 +967,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
     </div>
   </section>
 
-  <section aria-labelledby="stack-h">
+  <section id="stack" aria-labelledby="stack-h">
     <div class="head"><h2 id="stack-h">Stack</h2><span class="eyebrow">composer.json</span></div>
 <pre class="composer"><span class="c">// what I ship with</span>
 {
@@ -909,6 +982,33 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
   <span class="k">"testing"</span>:   [<span class="s">"PHPUnit"</span>, <span class="s">"Pest"</span>],
   <span class="k">"also"</span>:      [<span class="s">"Python"</span>, <span class="s">"Flask"</span>, <span class="s">"Tableau JS API"</span>]
 }</pre>
+  </section>
+
+  <section id="match" class="match" aria-label="Check me against your job post">
+    <div class="mt-panel" id="mt-panel"><div class="mt-panel-in">
+    <div class="mt-card">
+      <div class="mt-head">
+        <div>
+          <h2 id="match-h">Paste your job post</h2>
+          <p class="mt-sub">See where I've already done each part of it, with the proof one click away.</p>
+        </div>
+        <div class="mt-tools"><button type="button" class="mt-sample">Try a sample post</button><button type="button" class="mt-close" aria-label="Close">×</button></div>
+      </div>
+      <form class="mt-form" novalidate>
+        <label class="sr-only" for="mt-jd">Job post</label>
+        <textarea id="mt-jd" rows="2" placeholder="Paste the requirements, or the whole job post…" spellcheck="false"></textarea>
+        <div class="mt-actions">
+          <span class="mt-note">Read in your browser. Nothing is sent or stored.</span>
+          <button type="submit" class="btn primary mt-go">Check the match</button>
+        </div>
+      </form>
+      <div class="mt-result" hidden aria-live="polite">
+        <div class="mt-sum"><span class="mt-score"></span><span class="mt-bar" aria-hidden="true"><i></i></span><button type="button" class="mt-again">Check another post</button></div>
+        <div class="mt-scroll"><ol class="mt-rows"></ol></div>
+        <button type="button" class="mt-more" hidden>Scroll for <span></span> more ↓</button>
+      </div>
+    </div>
+    </div></div>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
@@ -1160,6 +1260,149 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     if(e.key==="/" && !typing && wrap.hidden){ e.preventDefault(); open("slash"); }
   });
   if(hint) hint.addEventListener("click",function(){ open("button"); });
+})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById("match"); if(!sec) return;
+  var ta=sec.querySelector("textarea"), form=sec.querySelector("form"), res=sec.querySelector(".mt-result"), rows=sec.querySelector(".mt-rows"), score=sec.querySelector(".mt-score"), bar=sec.querySelector(".mt-bar i");
+  // [label, pattern, flags, proof] ; proof = [scope, exact text on the page, what it proves]
+  var P={
+    core:["#opinoma","I built and own the core engine","Founding engineer of a Laravel SaaS · Opinoma"],
+    queues:["#opinoma","Heavy workloads run on Laravel queues","Laravel queues for heavy workloads · Opinoma"],
+    api:["#opinoma","third-party API integrations handle failures and retries","API integrations with retries · Opinoma"],
+    zoho:["#bullwall","Zoho sync","Zoho integration · BullWall"],
+    crm:["#bullwall","CRM for a ransomware-containment vendor","Built a company CRM from scratch · BullWall"],
+    tenant:["#experience","Multi-tenant architecture with role-based access and GDPR data security","Multi-tenant SaaS with role-based access · Opinoma"],
+    gdpr:["#opinoma","A GDPR-compliant platform","GDPR-compliant platform · Opinoma"],
+    perf:["#bullwall","The original WordPress setup had become very slow","Fixed a slow system by rebuilding it · BullWall"],
+    mysql:["#experience","MySQL query and index optimization","MySQL query and index optimization · Opinoma"],
+    vue:["#experience","Vue.js + TypeScript frontend","Vue.js + TypeScript frontend · BullWall"],
+    livewire:["#opinoma","Livewire","Livewire in production · Opinoma"],
+    alpine:["#opinoma","Alpine.js","Alpine.js in production · Opinoma"],
+    tailwind:["#opinoma","TailwindCSS","TailwindCSS in production · Opinoma"],
+    tests:["#experience","Unit and feature tests (PHPUnit, Pest) in CI/CD","PHPUnit and Pest tests in CI/CD · Opinoma"],
+    forge:["#opinoma","Laravel Forge","Deploys with Laravel Forge · Opinoma"],
+    dash:["#experience","real-time reporting dashboards and benchmarking tools","Real-time reporting dashboards · Opinoma"],
+    llm:["#opinoma","LLM report engine","Designed an LLM report pipeline · Opinoma"],
+    rag:["#opinoma","RAG over fine-tuning","RAG vs fine-tuning decision · Opinoma"],
+    wp:["#wormald","New WordPress site on Divi","WordPress sites for clients · Wormald"],
+    plugin:["#genesis-it","Custom plugin for job listings and search","Custom WordPress plugin · Genesis IT"],
+    roles:["#ifmsa-egypt","Five admin roles can accept","WordPress admin plugin with 5 roles · IFMSA Egypt"],
+    woo:["#wormald","a WooCommerce shop, and CyberSource payment gateway integration","WooCommerce + payment gateway · Wormald"],
+    pay:["#experience","Stripe and PayPal integrations","Stripe and PayPal integrations · WordPress clients"],
+    theme:["#data-street-partners","Custom WordPress theme for the main site","Custom WordPress theme · Data Street Partners"],
+    py:["#data-street-partners","financial dashboard platform in Flask with Tableau","Python / Flask platform · Data Street Partners"],
+    ionic:["#saydality","A medicine-ordering app","Ionic mobile app · Saydality"],
+    maps:["#bullwall","Google Maps API","Google Maps API · BullWall"],
+    soap:["#genesis-it","SOAP","SOAP / XML integrations · Genesis IT"],
+    cron:["#genesis-it","a background cron task","Scheduled background sync · Genesis IT"],
+    pg:["#data-street-partners","PostgreSQL","PostgreSQL · Data Street Partners"],
+    bs:["#bullwall","Bootstrap","Bootstrap · BullWall"],
+    aitools:[".hero","AI coding tools","Uses AI coding tools daily, reviews every change"],
+    patterns:["#courses","Pattern Playbook","Wrote a design-patterns course for Laravel"],
+    go:["#courses","Go Playbook","Wrote a Go course for PHP developers"],
+    rust:["#courses","Rust Playbook","Wrote a Rust course for PHP developers"],
+    stack:["#stack",null,"Listed in my stack"]
+  };
+  var K=[
+    ["Laravel",/\blaravel\b/i,"core"],["PHP",/\bPHP\b/i,"core"],["SaaS",/\bsaas\b/i,"core"],
+    ["Queues & background jobs",/\bqueues?\b|background (jobs?|processing|workers?)|\bhorizon\b|job queue|async(hronous)? (jobs|processing)/i,"queues"],
+    ["APIs & integrations",/\bAPIs?\b|\bRESTful\b|\bREST\b|third[- ]party integrations?|webhooks?/,"api"],
+    ["Zoho",/\bzoho\b/i,"zoho"],["CRM",/\bCRMs?\b/,"crm"],
+    ["Multi-tenant",/multi-?tenan/i,"tenant"],["Roles & permissions",/\bRBAC\b|role-based|permissions?\b|access control/i,"tenant"],
+    ["GDPR & data privacy",/\bGDPR\b|data (privacy|protection)/i,"gdpr"],
+    ["Performance",/\bperformance\b|\bscalab|optimi[sz]/i,"perf"],["Legacy migration",/\bmigrat(e|ion|ing)\b|\blegacy\b|refactor/i,"perf"],
+    ["MySQL",/\bmysql\b|\bmariadb\b|\bSQL\b/i,"mysql"],
+    ["Vue.js",/\bvue(\.?js)?\b|\bnuxt\b/i,"vue"],["TypeScript",/\btypescript\b/i,"vue"],["JavaScript",/\bjavascript\b|\bES6\b/i,"vue"],
+    ["Livewire",/\blivewire\b/i,"livewire"],["Alpine.js",/\balpine(\.?js)?\b/i,"alpine"],["Tailwind CSS",/\btailwind/i,"tailwind"],
+    ["Testing",/\b(unit|feature|automated|integration) tests?\b|\btesting\b|\bTDD\b|\bphpunit\b|\bpest\b/i,"tests"],["CI/CD",/\bCI\/CD\b|\bCI\b|continuous integration|github actions/,"tests"],
+    ["Deployment",/laravel forge|\bdeploy(ment|ments|ing)?\b/i,"forge"],
+    ["Dashboards & reporting",/dashboards?|\breporting\b|data visuali[sz]ation|\bcharts?\b|analytics/i,"dash"],
+    ["AI / LLMs",/\bLLMs?\b|large language|\bAI\b|\bGPT\b|openai|machine learning|\bML\b|prompt/,"llm"],["RAG",/\bRAG\b|retrieval[- ]augmented|vector (db|database|search)/i,"rag"],
+    ["AI coding tools",/copilot|cursor ai|claude|ai[- ]assisted|ai coding/i,"aitools"],
+    ["WordPress",/\bwordpress\b|\bWP\b/i,"wp"],["WordPress plugins",/\bplugins?\b/i,"plugin"],["WordPress themes",/\bthemes?\b|\bdivi\b|page builder/i,"theme"],
+    ["WooCommerce / e-commerce",/woocommerce|e-?commerce|online (shop|store)/i,"woo"],
+    ["Payments",/\bpayments?\b|\bstripe\b|\bpaypal\b|\bcheckout\b|payment gateway/i,"pay"],
+    ["Python / Flask",/\bpython\b|\bflask\b/i,"py"],["Tableau",/\btableau\b/i,"py"],
+    ["Mobile apps",/\bionic\b|cordova|capacitor|hybrid (mobile )?apps?|mobile apps?/i,"ionic"],
+    ["Google Maps",/google maps|maps api|geolocation/i,"maps"],["SOAP / XML",/\bSOAP\b|\bXML\b/i,"soap"],
+    ["Scheduled jobs",/\bcron\b|scheduled (jobs?|tasks?)|task scheduling/i,"cron"],
+    ["PostgreSQL",/postgres/i,"pg"],["Bootstrap",/\bbootstrap\b/i,"bs"],
+    ["Design patterns & architecture",/design patterns?|\bSOLID\b|clean (code|architecture)|\bDDD\b|domain[- ]driven|software architecture/,"patterns"],
+    ["Go",/\bgolang\b|\bGo\b(?=[ ,/)]| developer| programming)/,"go"],["Rust",/\bRust\b/,"rust"],
+    ["Redis",/\bredis\b/i,"stack:Redis"],["Docker",/\bdocker\b|containeri[sz]/i,"stack:Docker"],["AWS",/\bAWS\b|amazon web services|\bS3\b|\bEC2\b/i,"stack:AWS S3/EC2"],
+    ["Filament",/\bfilament\b/i,"stack:Filament"],["Inertia.js",/\binertia\b/i,"stack:Inertia"],["JWT / OAuth",/\bJWT\b|\bOAuth\b/i,"stack:JWT/OAuth"],
+    ["React",/\breact(\.?js)?\b(?!\s*native)/i,"stack:React"],["Event-driven",/event[- ]driven|event sourcing/i,"stack:Event-driven"],["Redis/caching",/\bcach(e|ing)\b/i,"stack:Redis"]
+  ];
+  var MISSING=[["Kubernetes",/kubernetes|\bk8s\b/i],["Terraform",/terraform/i],["React Native",/react native/i],["Flutter",/flutter/i],["Angular",/\bangular/i],["Svelte",/svelte/i],["Next.js",/next\.?js/i],
+    ["Node.js",/node\.?js|\bnode\b/i],["NestJS",/nest\.?js/i],["GraphQL",/graphql/i],["Symfony",/symfony/i],["CodeIgniter",/codeigniter/i],["Yii",/\byii\b/i],["Magento",/magento/i],["Shopify",/shopify/i],["Drupal",/drupal/i],
+    ["Django",/django/i],["FastAPI",/fastapi/i],["Ruby on Rails",/\brails\b|\bruby\b/i],["Java",/\bjava\b(?!script)/i],[".NET / C#",/\.net\b|\bc#/i],["Kafka",/kafka/i],["RabbitMQ",/rabbitmq/i],
+    ["Elasticsearch",/elastic ?search/i],["MongoDB",/mongo/i],["Azure",/\bazure\b/i],["Google Cloud",/\bGCP\b|google cloud/i],["Serverless / Lambda",/serverless|\blambda\b/i],["Microservices",/micro-?services/i],
+    ["Swift / iOS native",/\bswift\b/i],["Kotlin",/kotlin/i],["Cypress / Playwright",/cypress|playwright/i],["Jest",/\bjest\b/i]];
+  var SAMPLE="Senior Laravel Developer (Remote)\n\nWhat you'll do\n- Build and maintain our multi-tenant SaaS platform in Laravel and Vue.js\n- Design REST APIs and third-party integrations (Stripe, HubSpot)\n- Move heavy work to queues and keep the app fast as we scale\n- Write automated tests with PHPUnit or Pest and ship through CI/CD\n\nWhat we're looking for\n- 5+ years of PHP, strong MySQL skills\n- Experience with Livewire or Inertia, Tailwind CSS\n- Comfortable with Docker and AWS\n- Nice to have: Kubernetes, experience with LLMs";
+  function lines(t){ return t.split(/\n+|(?<=[.;])\s+|•|·(?=\s)/).map(function(x){ return x.replace(/^(?:[\s\-\*–—•]+|\d+[.)]\s+)+/,"").trim(); }).filter(function(x){ return x.length>1; }); }
+  function quote(line,re){ var m=line.match(re); if(!m) return line.slice(0,90); var i=Math.max(0,m.index-30), e=Math.min(line.length,m.index+m[0].length+50); if(i>0){ var sp=line.indexOf(" ",i); if(sp>0&&sp<m.index) i=sp+1; } return (i>0?"…":"")+line.slice(i,e).trim()+(e<line.length?"…":""); }
+  function check(text){
+    var L=lines(text), groups={}, order=[], miss=[];
+    K.forEach(function(k){ for(var i=0;i<L.length;i++){ if(k[1].test(L[i])){ var key=k[2]; if(!groups[key]){ groups[key]={labels:[],q:quote(L[i],k[1]),line:i,proof:key}; order.push(key); } if(groups[key].labels.indexOf(k[0])<0) groups[key].labels.push(k[0]); return; } } });
+    MISSING.forEach(function(m){ for(var i=0;i<L.length;i++){ if(m[1].test(L[i])){ miss.push({label:m[0],q:quote(L[i],m[1]),line:i}); return; } } });
+    order.sort(function(a,b){ return groups[a].line-groups[b].line; });
+    return {ok:order.map(function(k){ return groups[k]; }),miss:miss};
+  }
+  function proofOf(key){ if(key.indexOf("stack:")===0){ var w=key.slice(6); return ["#stack",'"'+w+'"',"Listed in my stack: "+w]; } return P[key]; }
+  function render(r){
+    rows.innerHTML=""; var total=r.ok.length+r.miss.length;
+    sec.querySelectorAll(".mt-err").forEach(function(e){ e.remove(); });
+    if(!total){ var e=document.createElement("p"); e.className="mt-err"; e.textContent="I couldn't find tech requirements in that text. Try pasting the requirements part of the post."; form.after(e); res.hidden=true; return; }
+    score.innerHTML=""; var em=document.createElement("em"); em.textContent=r.ok.length+" of "+total; score.appendChild(em); score.appendChild(document.createTextNode(" requirements shown on this page"));
+    var all=r.ok.map(function(g){ return {ok:1,g:g}; }).concat(r.miss.map(function(m){ return {ok:0,g:m}; }));
+    all.forEach(function(x,i){
+      var li=document.createElement("li"); li.className=x.ok?"ok":"no"; li.style.animationDelay=(i*45)+"ms";
+      var ic=document.createElement("span"); ic.className="mt-ic"; ic.textContent=x.ok?"✓":"–";
+      var rq=document.createElement("span"); rq.className="mt-req"; var b=document.createElement("b"); b.textContent=x.ok?x.g.labels.join(", "):x.g.label; var q=document.createElement("q"); q.textContent=x.g.q; rq.appendChild(b); rq.appendChild(q);
+      var pf=document.createElement("span"); pf.className="mt-proof";
+      if(x.ok){ var pr=proofOf(x.g.proof); pf.textContent=pr[2]; li.tabIndex=0; li.setAttribute("role","link");
+        var go=function(){ jump(pr,b.textContent); }; li.addEventListener("click",go); li.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }
+      else { var nt=document.createElement("span"); nt.textContent="Not on this site yet."; pf.appendChild(nt);
+        var ask=document.createElement("button"); ask.type="button"; ask.className="mt-ask"; ask.textContent="Ask me about it";
+        ask.addEventListener("click",function(){ track("Job post match ask",{skill:x.g.label}); var c=document.getElementById("contact"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); });
+        pf.appendChild(ask); }
+      li.appendChild(ic); li.appendChild(rq); li.appendChild(pf); rows.appendChild(li); });
+    res.hidden=false; rows.scrollTop=0; setTimeout(edge,60); bar.style.width="0"; requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.width=Math.round(r.ok.length/total*100)+"%"; }); });
+    track("Job post match",{matched:r.ok.length,total:total});
+  }
+  var back=document.createElement("button"); back.type="button"; back.className="mt-back"; back.innerHTML="<span>↑</span> Back to your match"; document.body.appendChild(back);
+  back.addEventListener("click",function(){ back.classList.remove("on"); sec.scrollIntoView({behavior:"smooth",block:"start"}); });
+  var io=window.IntersectionObserver?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) back.classList.remove("on"); }); },{threshold:.2}):null; if(io) io.observe(sec);
+  var wrapS=sec.querySelector(".mt-scroll"), more=sec.querySelector(".mt-more");
+  function edge(){ var left=rows.scrollHeight-rows.clientHeight-rows.scrollTop, end=left<4; wrapS.classList.toggle("end",end);
+    var hidden=0; rows.querySelectorAll("li").forEach(function(li){ if(li.offsetTop+li.offsetHeight>rows.scrollTop+rows.clientHeight+4) hidden++; });
+    more.hidden=end||!hidden; if(!more.hidden) more.querySelector("span").textContent=hidden; }
+  rows.addEventListener("scroll",edge); window.addEventListener("resize",edge);
+  more.addEventListener("click",function(){ rows.scrollBy({top:rows.clientHeight*0.8,behavior:"smooth"}); });
+  var live=null;
+  function jump(pr,label){
+    track("Job post match jump",{skill:label});
+    if(live){ unwrap(live); live=null; }
+    var root=document.querySelector(pr[0]); if(!root) return; var needle=pr[1], m=null;
+    if(needle){ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), n; while((n=w.nextNode())){ if(n.parentNode.closest("script,.mt-card")) continue; var at=n.nodeValue.indexOf(needle); if(at>=0){ var rg=document.createRange(); rg.setStart(n,at); rg.setEnd(n,at+needle.length); m=document.createElement("mark"); m.className="hl"; rg.surroundContents(m); break; } } }
+    (m||root).scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){ back.classList.add("on"); },700);
+    if(m){ live=m; setTimeout(function(){ if(live===m){ m.style.opacity="0.999"; m.classList.add("fade-out"); } },5200); setTimeout(function(){ if(live===m){ unwrap(m); live=null; } },6200); }
+  }
+  function unwrap(m){ var p=m.parentNode; if(!p) return; while(m.firstChild) p.insertBefore(m.firstChild,m); p.removeChild(m); p.normalize(); }
+  var opener=document.querySelector(".mt-trigger");
+  function openPanel(how){ var was=sec.classList.contains("open"); sec.classList.add("open"); if(opener) opener.setAttribute("aria-expanded","true");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ sec.scrollIntoView({behavior:"smooth",block:"start"}); }); });
+    if(!was) track("Job post match open",{by:how}); setTimeout(function(){ ta.focus({preventScroll:true}); },700); }
+  if(opener) opener.addEventListener("click",function(){ openPanel("hero button"); });
+  sec.querySelector(".mt-close").addEventListener("click",function(){ sec.classList.remove("open"); if(opener){ opener.setAttribute("aria-expanded","false"); } window.scrollTo({top:0,behavior:"smooth"}); });
+  if(location.hash==="#match") openPanel("link");
+  form.addEventListener("submit",function(e){ e.preventDefault(); var t=ta.value.trim(); if(t.length<3){ ta.focus(); return; } render(check(t)); });
+  ta.addEventListener("keydown",function(e){ if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); form.requestSubmit(); } });
+  ta.addEventListener("paste",function(){ setTimeout(function(){ if(ta.value.trim().length>40) form.requestSubmit(); },30); });
+  sec.querySelector(".mt-sample").addEventListener("click",function(){ ta.value=SAMPLE; track("Job post match sample"); render(check(SAMPLE)); });
+  sec.querySelector(".mt-again").addEventListener("click",function(){ ta.value=""; res.hidden=true; ta.focus(); });
 })();
 </script>
 <div class="rvx-lb" role="dialog" aria-modal="true" aria-label="Original review" hidden>
